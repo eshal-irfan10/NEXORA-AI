@@ -1,0 +1,123 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 30% 98%;
+    --foreground: 222 47% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --primary: 217 91% 55%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 220 40% 96%;
+    --secondary-foreground: 222 47% 11%;
+    --muted: 220 30% 94%;
+    --muted-foreground: 215 16% 42%;
+    --accent: 262 83% 58%;
+    --accent-foreground: 0 0% 100%;
+    --border: 220 25% 88%;
+    --input: 220 25% 88%;
+    --ring: 217 91% 55%;
+    --radius: 0.875rem;
+  }
+
+  .dark {
+    --background: 230 35% 7%;
+    --foreground: 210 40% 98%;
+    --card: 230 30% 12%;
+    --card-foreground: 210 40% 98%;
+    --primary: 217 91% 62%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 230 28% 16%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 230 25% 18%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 280 75% 65%;
+    --accent-foreground: 0 0% 100%;
+    --border: 230 22% 22%;
+    --input: 230 22% 22%;
+    --ring: 217 91% 62%;
+  }
+
+  * { @apply border-border; }
+  body {
+    @apply text-foreground font-sans antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+}
+
+@layer utilities {
+  .gradient-text {
+    @apply bg-gradient-to-r from-blue-500 via-violet-500 to-fuchsia-500 bg-clip-text text-transparent;
+  }
+  .gradient-bg {
+    @apply bg-gradient-to-r from-blue-500 via-violet-500 to-fuchsia-500;
+  }
+  .page-gradient {
+    background:
+      radial-gradient(ellipse 80% 60% at 50% -10%, hsl(217 91% 60% / 0.18), transparent),
+      radial-gradient(ellipse 50% 40% at 100% 50%, hsl(280 75% 60% / 0.12), transparent),
+      radial-gradient(ellipse 40% 30% at 0% 80%, hsl(217 91% 60% / 0.1), transparent),
+      hsl(var(--background));
+  }
+  .dark .page-gradient {
+    background:
+      radial-gradient(ellipse 90% 70% at 50% -20%, hsl(217 91% 60% / 0.22), transparent),
+      radial-gradient(ellipse 60% 50% at 100% 30%, hsl(280 75% 55% / 0.18), transparent),
+      radial-gradient(ellipse 50% 40% at 0% 70%, hsl(217 91% 50% / 0.12), transparent),
+      radial-gradient(ellipse 40% 30% at 50% 100%, hsl(262 83% 40% / 0.1), transparent),
+      hsl(var(--background));
+  }
+  .glass-card {
+    @apply border border-border/60 bg-card/80 backdrop-blur-xl shadow-xl shadow-black/5;
+  }
+  .dark .glass-card {
+    @apply shadow-black/30 border-white/10 bg-card/70;
+  }
+  .glow-ring {
+    box-shadow: 0 0 40px hsl(217 91% 60% / 0.25), 0 0 80px hsl(280 75% 55% / 0.15);
+  }
+  .animate-fade-up {
+    animation: fadeUp 0.7s ease-out forwards;
+  }
+  .animate-fade-up-delay {
+    animation: fadeUp 0.9s ease-out 0.2s forwards;
+    opacity: 0;
+  }
+  .animate-scale-in {
+    animation: scaleIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  }
+  .animate-float {
+    animation: float 4s ease-in-out infinite;
+  }
+  .animate-shimmer {
+    background-size: 200% 100%;
+    animation: shimmer 3s linear infinite;
+  }
+  .chat-code-scroll::-webkit-scrollbar {
+    height: 6px;
+  }
+  .chat-code-scroll::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-border;
+  }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.85); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
